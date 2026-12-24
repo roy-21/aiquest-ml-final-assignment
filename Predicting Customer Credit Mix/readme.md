@@ -135,22 +135,32 @@ Outputs:
   * CV F1 Mean ± Std
   * CV Accuracy Mean ± Std
 
-**Final Selected Model:** XGBoost (highest CV and test F1-score)
+**Final Selected Model:** Random Forest (highest CV and test F1-score, with XGBoost a close second)
 
 ---
 
 ##  Key Results
 
-* **Best Model:** XGBoost
-* **F1-Score (Macro):** ~0.95
-* **ROC-AUC:** ~0.99
+Tuned models on the held-out test set (10,000 rows), plus 5-fold stratified cross-validation:
 
-**Top Important Features:**
+| Model | Accuracy | Macro F1 | ROC-AUC (OvR) | CV Macro F1 (mean ± std) |
+| --- | --- | --- | --- | --- |
+| Logistic Regression | 0.803 | 0.793 | 0.926 | 0.793 ± 0.002 |
+| **Random Forest** | **0.862** | **0.860** | **0.943** | **0.860 ± 0.002** |
+| XGBoost | 0.859 | 0.857 | 0.942 | 0.857 ± 0.002 |
 
-* Outstanding_Debt
+* **Best Model:** Random Forest (XGBoost is within 0.004 F1)
+* **F1-Score (Macro):** ~0.86
+* **ROC-AUC:** ~0.94
+
+**Top Important Features (Random Forest):**
+
 * Interest_Rate
 * Num_of_Delayed_Payment
-* Credit_History_Age_Months
+* Outstanding_Debt
+* Num_Bank_Accounts
+
+XGBoost ranks `Payment_of_Min_Amount_No` first, then Interest_Rate and Outstanding_Debt.
 
 ---
 
@@ -212,30 +222,18 @@ Outputs:
 ##  Project Structure
 
 ```
-├── data/
-│   └── preprocessed_bank_data.csv
-├── notebooks/
-│   ├── 01_preprocessing.ipynb
-│   ├── 02_eda.ipynb
-│   ├── 03_model_building.ipynb
-│   ├── 04_evaluation.ipynb
-│   ├── 05_hyperparameter_tuning.ipynb
-│   ├── 06_retraining.ipynb
-│   └── 07_cross_validation.ipynb
-├── outputs/
-│   ├── confusion_matrices.png
-│   ├── model_comparison_plots.png
-│   ├── feature_importance.png
-│   └── hyperparameter_tuning_results.png
-├── README.md
-└── requirements.txt
+Predicting Customer Credit Mix/
+├── Predicting Customer Credit Mix - End-to-End Machine Learning Workflow.ipynb
+└── readme.md
 ```
+
+Everything (preprocessing, EDA, training, tuning, evaluation, cross-validation) is in the one notebook, with all outputs and plots saved in it.
 
 ---
 
 ##  Conclusion
 
-This project demonstrates a complete end-to-end machine learning pipeline for predicting customer credit mix. The XGBoost model achieved the best overall performance and provided valuable insights into key financial risk factors. The system can be further enhanced with additional data, fairness evaluation, and real-time deployment strategies.
+This project demonstrates a complete end-to-end machine learning pipeline for predicting customer credit mix. Random Forest achieved the best overall performance (macro F1 ~0.86, ROC-AUC ~0.94), with XGBoost very close behind, and both provided valuable insights into key financial risk factors. The system can be further enhanced with additional data, fairness evaluation, and real-time deployment strategies.
 
 ---
 
@@ -245,5 +243,5 @@ For questions or collaboration:
 
 * **Name:** Sojib Chandra Roy
 * **Role:** ML Enthusiast
-* **Mail:** rcsojib.cse!@gmail.com
+* **Mail:** rcsojib.cse1@gmail.com
 
